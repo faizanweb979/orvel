@@ -1048,6 +1048,10 @@ function switchProduct(pid,smallBtn){
   const fadeOut=wa(fade,{opacity:[1,0]},{duration:220,easing:'ease',fill:'forwards'}).finished;
   nameOut.then(()=>{
     bigOval.dataset.pid=pid;
+    // the curved name text is set once in makeOval — update it here, else the
+    // large oval keeps showing the previous product's name after a switch
+    if(bigOval._name)bigOval._name.tp.textContent=p.n;
+    bigOval.setAttribute('aria-label',p.n+' — $'+p.price);
     return coinTurn(bigOval,false);
   }).then(()=>{
     // update column content
